@@ -5,7 +5,7 @@
     </div>
     
     <div class="post-buttons">
-      <div v-if="showComments" class="comments-wrapper">
+      <div v-if="showComments" class="comments">
         <div class="add-comment">
           <input v-model="commentText" type="text" placeholder="Новый комментарий..." class="comment-input"/>
           <button @click="store.addComment(post.id, commentText); commentText = ''" class="btn-add-comment">
@@ -51,15 +51,8 @@ import { usePostStore } from '@/stores'
 import type { Post } from '@/stores'
 
 const store = usePostStore()
-
-const props = defineProps<{
-  post: Post
-}>()
-
-const emit = defineEmits<{
-  'edit-post': [post: Post]
-}>()
-
+const props = defineProps<{ post: Post }>()
+const emit = defineEmits<{ 'edit-post': [post: Post] }>()
 const showComments = ref(false)
 const commentText = ref('')
 
@@ -73,10 +66,6 @@ const commentText = ref('')
   padding: 15px 20px;
   box-shadow: 0 4px 4px #00000040;
   transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.post-card:hover {
-  transform: translateY(-2px);
 }
 
 .post-title {
@@ -117,10 +106,6 @@ const commentText = ref('')
   font-weight: 400;
 }
 
-.btn-comments:hover {
-  transform: translateY(-1px);
-}
-
 .comments-count {
   margin-left: 23px;
   font-size: 16px;
@@ -143,10 +128,6 @@ const commentText = ref('')
   font-weight: 400;
 }
 
-.btn-edit:hover {
-  transform: translateY(-1px);
-}
-
 .btn-delete {
   padding: 10px 15px;
   background: #FF218B;
@@ -159,11 +140,7 @@ const commentText = ref('')
   font-weight: 400;
 }
 
-.btn-delete:hover {
-  transform: translateY(-1px);
-}
-
-.comments-wrapper {
+.comments {
   animation: slideDown 0.3s ease;
 }
 
@@ -192,8 +169,8 @@ const commentText = ref('')
   transition: all 0.3s;
 }
 
-.btn-add-comment:hover {
-  transform: translateY(-1px);
+.post-card:hover, .btn-comments:hover, .btn-edit:hover, .btn-delete:hover, .btn-add-comment:hover  {
+  transform: translateY(-2px);
 }
 
 .comment-item {
@@ -222,17 +199,5 @@ const commentText = ref('')
   cursor: pointer;
   transition: all 0.3s;
   font-weight: 400;
-}
-
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 </style>

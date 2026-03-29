@@ -6,7 +6,7 @@
           <textarea v-model="editedText" class="edit-textarea" rows="3"></textarea>
         </div>
         
-        <div class="modal-footer">
+        <div class="modal-btn">
           <button class="btn-cancel" @click="$emit('close')">
             Отмена
           </button>
@@ -24,13 +24,8 @@ import { ref, watch } from 'vue'
 import { usePostStore } from '@/stores'
 import type { Post } from '@/stores'
 
-const props = defineProps<{
-  post: Post | null
-}>()
-
-const emit = defineEmits<{
-  close: []
-}>()
+const props = defineProps<{ post: Post }>()
+const emit = defineEmits(['close'])
 
 const store = usePostStore()
 const editedText = ref('')
@@ -79,7 +74,7 @@ watch(() => props.post, (newPost) => {
   transition: all 0.2s;
 }
 
-.modal-footer {
+.modal-btn {
   display: flex;
   justify-content: flex-end;
   gap: 0.75rem;
@@ -102,36 +97,12 @@ watch(() => props.post, (newPost) => {
   color: white;
 }
 
-.btn-cancel:hover {
+.btn-cancel:hover, .btn-save:hover {
   transform: translateY(-1px);
 }
 
 .btn-save {
   background: #216CFF;
   color: white;
-}
-
-.btn-save:hover {
-  transform: translateY(-1px);
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 </style>

@@ -12,10 +12,7 @@ import type { Post } from '@/stores'
 import PostCard from './PostCard.vue'
 import Modal from './Modal.vue';
 
-defineProps<{
-  posts: Post[]
-}>()
-
+defineProps<{ posts: Post[]}>()
 const editingPost = ref<Post | null>(null)
 
 const editPost = (post: Post) => {

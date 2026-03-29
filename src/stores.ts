@@ -36,7 +36,7 @@ export const usePostStore = defineStore('post', () => {
     
     const newPost: Post = {
       id: Date.now(),
-      title: title.trim(),
+      title: title,
       comments: []
     }
     
@@ -45,8 +45,8 @@ export const usePostStore = defineStore('post', () => {
   
   function updatePost(id: number, title: string) {
     const post = posts.value.find(item => item.id === id)
-    if (post && title.trim()) {
-      post.title = title.trim()
+    if (post && title) {
+      post.title = title
     }
   }
   
@@ -62,7 +62,7 @@ export const usePostStore = defineStore('post', () => {
     if (post && text.trim()) {
       const newComment: Comment = {
         id: Date.now(),
-        text: text.trim()
+        text: text
       }
       post.comments.push(newComment)
     }
@@ -78,15 +78,9 @@ export const usePostStore = defineStore('post', () => {
     }
   }
   
-  const totalPosts = computed(() => posts.value.length)
-  
-  const getPostById = computed(() => {
-    return (id: number) => posts.value.find(item => item.id === id)
-  })
-  
   const totalComments = computed(() => {
     return posts.value.reduce((total, post) => total + post.comments.length, 0)
   })
   
-  return {posts, addPost, updatePost, deletePost, addComment, deleteComment, totalPosts, getPostById, totalComments}
+  return {posts, addPost, updatePost, deletePost, addComment, deleteComment, totalComments}
 })
